@@ -1,0 +1,246 @@
+ :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-card: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-color: #e2e8f0;
+    --accent-color: #2563eb;
+    --accent-hover: #1d4ed8;
+    --sidebar-width: 320px;
+}
+
+body.dark-mode {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+    --accent-color: #3b82f6;
+    --accent-hover: #60a5fa;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+header {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+.header-title { display: flex; align-items: center; gap: 0.75rem; }
+.header-title i { color: var(--accent-color); font-size: 1.4rem; }
+.header-title h1 { font-size: 0.95rem; font-weight: 700; color: var(--text-primary); }
+
+.header-actions { display: flex; gap: 0.5rem; }
+
+.btn {
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.btn-lang {
+    background-color: #eff6ff;
+    color: var(--accent-color);
+    border-color: #bfdbfe;
+}
+
+body.dark-mode .btn-lang {
+    background-color: #1e3a8a;
+    color: #93c5fd;
+    border-color: #1e40af;
+}
+
+.btn-primary { background-color: var(--accent-color); color: #ffffff; border: none; }
+.btn-primary:hover { background-color: var(--accent-hover); }
+
+.main-container { display: flex; flex: 1; position: relative; overflow: hidden; }
+
+sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--bg-card);
+    border-right: 1px solid var(--border-color);
+    display: flex; 
+    flex-direction: column;
+    z-index: 999;
+    overflow-y: auto;
+}
+
+.sidebar-section { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-color); }
+.sidebar-section h3 {
+    font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+    color: var(--text-secondary); margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.5rem;
+}
+
+.filter-list { display: flex; flex-direction: column; gap: 0.5rem; max-height: 280px; overflow-y: auto; }
+.filter-item { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; cursor: pointer; padding: 0.3rem 0; }
+.color-badge { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+.route-controls { display: flex; flex-direction: column; gap: 0.5rem; }
+.input-group {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: var(--bg-secondary); padding: 0.4rem 0.6rem;
+    border-radius: 6px; border: 1px solid var(--border-color);
+}
+.input-group input { border: none; background: transparent; width: 100%; font-size: 0.8rem; color: var(--text-primary); outline: none; }
+
+#map { flex: 1; height: 100%; z-index: 1; }
+
+footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    padding: 0.5rem 1rem; text-align: center;
+    font-size: 0.7rem; color: var(--text-secondary);
+    z-index: 1000; font-weight: 500;
+}
+
+.umkm-popup h4 { font-size: 0.95rem; font-weight: 700; color: var(--accent-color); margin-bottom: 0.2rem; }
+.umkm-popup .category-pill {
+    display: inline-block; padding: 0.15rem 0.5rem; border-radius: 12px;
+    font-size: 0.7rem; font-weight: 600; background-color: var(--bg-secondary);
+    color: var(--text-secondary); margin-bottom: 0.5rem;
+}
+.umkm-popup-actions { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.4rem; }
+
+.modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.6); display: flex; justify-content: center; align-items: center;
+    z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.modal-overlay.active { opacity: 1; pointer-events: auto; }
+.modal-card {
+    background: var(--bg-card); border-radius: 16px; width: 90%; max-width: 450px;
+    padding: 1.5rem; border: 1px solid var(--border-color);
+}
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.modal-body { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1.25rem; }
+
+/* OPTIMISASI MOBILE */
+@media (max-width: 768px) {
+    body { overflow-y: auto; }
+    header { padding: 0.6rem 0.8rem; }
+    .header-title h1 { font-size: 0.75rem; line-height: 1.2; }
+    .main-container { flex-direction: column; overflow: visible; }
+    #map { width: 100%; height: 55vh; min-height: 300px; }
+    sidebar { width: 100%; height: auto; border-right: none; border-top: 2px solid var(--border-color); }
+    .filter-list { max-height: 200px; }
+}
+
+/* ==========================================
+   FIX DARK MODE UNTUK KOTAK RUTE & POPUP
+   ========================================== */
+
+/* 1. Petunjuk Rute Navigasi (OSRM Box) */
+body.dark-mode .leaflet-routing-container,
+body.dark-mode .leaflet-routing-container * {
+    background-color: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+}
+
+.leaflet-routing-container {
+    background-color: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Teks Petunjuk Jalan & Jarak */
+.leaflet-routing-container h2,
+.leaflet-routing-container h3,
+.leaflet-routing-alt,
+.leaflet-routing-alt table,
+.leaflet-routing-alt td,
+.leaflet-routing-icon {
+    color: var(--text-primary) !important;
+}
+
+/* Efek Hover pada baris instruksi */
+body.dark-mode .leaflet-routing-alt tr:hover {
+    background-color: var(--bg-secondary) !important;
+}
+
+/* 2. Pop-up Informasi UMKM */
+body.dark-mode .leaflet-popup-content-wrapper, 
+body.dark-mode .leaflet-popup-tip {
+    background-color: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+}
+
+/* ==========================================
+   STYLE MODE ADMIN
+   ========================================== */
+.btn-admin-active {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+    border-color: #b91c1c !important;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+
+.admin-popup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 220px;
+}
+
+.admin-popup-form input, 
+.admin-popup-form select {
+    padding: 6px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.admin-form-btns {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.btn-danger {
+    background-color: #ef4444;
+    color: white;
+    border: none;
+}
+.btn-danger:hover {
+    background-color: #dc2626;
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGIS UMKM Dusun Kelayu</title>
+    
+    <!-- Leaflet & Routing CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-title">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <h1 id="txt-title">PETA PERSEBARAN UMKM DUSUN KELAYU RT 05, RT 06 DAN SEKITARNYA</h1>
+        </div>
+        <div class="header-actions">
+            <!-- TOMBOL PENCARIAN RUTE DITARUH DI SINI -->
+            <button id="btn-route-mode" class="btn"><i class="fa-solid fa-route"></i> <span id="txt-nav-route">Pencarian Rute</span></button>
+            
+            <!-- TOMBOL ADMIN MODE -->
+            <button id="btn-admin-mode" class="btn"><i class="fa-solid fa-user-gear"></i> <span id="txt-admin-mode">Admin Mode</span></button>
+            
+            <button id="btn-lang" class="btn btn-lang"><i class="fa-solid fa-globe"></i> <span id="txt-lang-label">ID</span></button>
+            <button id="btn-theme" class="btn"><i class="fa-solid fa-moon"></i> <span id="txt-mode">Mode</span></button>
+            <button id="btn-guide" class="btn"><i class="fa-solid fa-circle-question"></i> <span id="txt-guide">Panduan</span></button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="main-container">
+        
+        <!-- SIDEBAR BAR KIRI -->
+        <sidebar>
+            <!-- Filter UMKM -->
+            <div class="sidebar-section">
+                <h3 id="txt-filter-title"><i class="fa-solid fa-filter"></i> Filter Jenis UMKM</h3>
+                <div id="filter-container" class="filter-list"></div>
+
+                <!-- TOMBOL SIMPAN / DOWNLOAD GEOJSON -->
+                <button id="btn-export-geojson" class="btn btn-primary" style="display:none; width: 100%; margin-top: 10px; background-color: #059669;">
+                    <i class="fa-solid fa-download"></i> Simpan / Download GeoJSON Baru
+                </button>
+            </div>
+
+            <!-- Rute Navigasi -->
+            <div class="sidebar-section">
+                <h3 id="txt-route-title"><i class="fa-solid fa-route"></i> Rute Navigasi</h3>
+                <div class="route-controls">
+                    <div class="input-group">
+                        <i class="fa-solid fa-location-dot" style="color: #10b981;"></i>
+                        <input type="text" id="route-start" placeholder="Titik Awal (GPS / Klik Peta)" readonly>
+                        <button id="btn-my-location" class="btn" title="Gunakan Lokasi Saya"><i class="fa-solid fa-crosshairs"></i></button>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-location-dot" style="color: #ef4444;"></i>
+                        <input type="text" id="route-end" placeholder="Titik Tujuan (Klik Peta)" readonly>
+                    </div>
+                    <button id="btn-clear-route" class="btn" style="display:none; width: 100%; margin-top: 5px;">
+                        <i class="fa-solid fa-xmark"></i> <span id="txt-btn-clear">Hapus & Matikan Mode Rute</span>
+                    </button>
+                </div>
+            </div>
+        </sidebar>
+
+        <!-- MAP CONTAINER -->
+        <div id="map"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Copyright @KKN.84.034 UPNVY & KARANG TARUNA DUSUN KELAYU RT 05 RT 06</p>
+    </footer>
+
+    <!-- MODAL PANDUAN -->
+    <div id="modal-guide" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span id="guide-step-num" style="font-size:0.75rem; font-weight:700; color:var(--accent-color);">Langkah 1 dari 2</span>
+                <button id="btn-close-guide" class="btn" style="border:none;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="guide-step-content" class="modal-body"></div>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button id="btn-guide-next" class="btn btn-primary">Lanjut</button>
+                <button id="btn-guide-finish" class="btn btn-primary" style="display:none;">Mulai Jelajah</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LEAFLET & ROUTING JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+    
+    <!-- MAIN JS -->
+    <script src="Script/main.js"></script>
+</body>
+</html>
