@@ -696,3 +696,56 @@ document.addEventListener('click', (e) => {
         map.closePopup();
     }
 });
+
+// ==========================================
+// EVENT LISTENER TOMBOL BAHASA (ID / EN)
+// ==========================================
+const btnLang = document.getElementById('btn-lang');
+if (btnLang) {
+    btnLang.addEventListener('click', () => {
+        currentLang = currentLang === 'id' ? 'en' : 'id';
+        
+        // Update teks di tombol
+        const langText = document.getElementById('lang-text');
+        if (langText) langText.innerText = currentLang.toUpperCase();
+        
+        // Update judul app & komponen
+        const appTitle = document.getElementById('app-title');
+        if (appTitle) appTitle.innerText = translations[currentLang].title;
+        
+        const filterTitle = document.getElementById('filter-title');
+        if (filterTitle) filterTitle.innerHTML = `<i class="fa-solid fa-filter"></i> ${translations[currentLang].filterTitle.toUpperCase()}`;
+        
+        const routeTitle = document.getElementById('route-title');
+        if (routeTitle) routeTitle.innerHTML = `<i class="fa-solid fa-route"></i> ${translations[currentLang].routeTitle.toUpperCase()}`;
+        
+        const navRouteBtn = document.getElementById('nav-route-btn');
+        if (navRouteBtn) navRouteBtn.innerText = translations[currentLang].navRouteBtn;
+
+        const guideText = document.getElementById('guide-text');
+        if (guideText) guideText.innerText = translations[currentLang].guide;
+
+        // Render ulang filter & marker sesuai bahasa
+        renderFilters();
+        renderMarkers();
+    });
+}
+
+// ==========================================
+// EVENT LISTENER TOMBOL LIGHT / DARK MODE
+// ==========================================
+const btnThemeToggle = document.getElementById('btn-theme-toggle');
+if (btnThemeToggle) {
+    btnThemeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        
+        const isDark = document.body.classList.contains('dark-mode');
+        const themeIcon = btnThemeToggle.querySelector('i');
+        
+        if (isDark) {
+            if (themeIcon) themeIcon.className = 'fa-solid fa-sun';
+        } else {
+            if (themeIcon) themeIcon.className = 'fa-solid fa-moon';
+        }
+    });
+}
