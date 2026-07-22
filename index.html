@@ -18,11 +18,16 @@
 
     <!-- Header Navigation Bar -->
     <header class="navbar">
-        <h1 id="app-title">PETA PERSEBARAN UMKM DUSUN KELAYU RT 05, RT 06 DAN SEKITARNYA</h1>
+        <div class="navbar-brand">
+            <i class="fa-solid fa-map-location-dot logo-icon"></i>
+            <h1 id="app-title">PETA PERSEBARAN UMKM DUSUN KELAYU RT 05, RT 06 DAN SEKITARNYA</h1>
+        </div>
         <div class="nav-controls">
             <button id="btn-route-mode" class="btn"><i class="fa-solid fa-route"></i> <span id="nav-route-btn">Pencarian Rute</span></button>
             <button id="btn-admin-mode" class="btn"><i class="fa-solid fa-user-gear"></i> Admin Mode</button>
-            <button id="btn-lang" class="btn"><i class="fa-solid fa-globe"></i> ID</button>
+            <button id="btn-lang" class="btn"><i class="fa-solid fa-globe"></i> <span id="lang-text">ID</span></button>
+            <button id="btn-theme-toggle" class="btn"><i class="fa-solid fa-moon"></i> <span id="theme-text">Mode</span></button>
+            <button id="btn-guide" class="btn"><i class="fa-solid fa-circle-question"></i> <span id="guide-text">Panduan</span></button>
             <button id="btn-export-geojson" class="btn" style="display:none; background:#10b981; color:white;"><i class="fa-solid fa-download"></i> Export GeoJSON</button>
         </div>
     </header>
@@ -33,29 +38,36 @@
         <aside class="sidebar">
             <!-- Section Filter -->
             <div class="sidebar-section">
-                <h3 id="filter-title"><i class="fa-solid fa-filter"></i> Filter Jenis UMKM</h3>
+                <h3 id="filter-title"><i class="fa-solid fa-filter"></i> FILTER JENIS UMKM</h3>
                 <div id="filter-container" class="filter-list"></div>
             </div>
 
             <!-- Section Navigasi Rute -->
             <div class="sidebar-section">
-                <h3 id="route-title"><i class="fa-solid fa-location-arrow"></i> Rute Navigasi</h3>
+                <h3 id="route-title"><i class="fa-solid fa-route"></i> RUTE NAVIGASI</h3>
                 <div class="route-inputs">
-                    <input type="text" id="route-start" placeholder="Titik Awal (GPS / Klik Peta)" readonly>
-                    <input type="text" id="route-end" placeholder="Titik Tujuan (Klik Peta)" readonly>
+                    <div class="input-group">
+                        <i class="fa-solid fa-location-dot start-icon"></i>
+                        <input type="text" id="route-start" placeholder="Titik Awal (GPS / Klik Peta)" readonly>
+                        <button id="btn-gps" class="btn-gps-icon" title="Gunakan GPS Saya"><i class="fa-solid fa-crosshairs"></i></button>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-location-dot end-icon"></i>
+                        <input type="text" id="route-end" placeholder="Titik Tujuan (Klik Peta)" readonly>
+                    </div>
                     <button id="btn-clear-route" class="btn btn-danger" style="display:none; width:100%; margin-top:8px;">Hapus & Matikan Mode Rute</button>
                 </div>
             </div>
-
-            <!-- Footer Sidebar -->
-            <footer class="sidebar-footer">
-                <p>Copyright @KKN.84.034 UPNVY & KARANG TARUNA DUSUN KELAYU RT 05 RT 06</p>
-            </footer>
         </aside>
 
         <!-- Container Peta -->
         <div id="map"></div>
     </div>
+
+    <!-- Footer Copyright di Bawah Halaman -->
+    <footer class="main-footer">
+        <p>Copyright @KKN.84.034 UPNVY & KARANG TARUNA DUSUN KELAYU RT 05 RT 06</p>
+    </footer>
 
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
